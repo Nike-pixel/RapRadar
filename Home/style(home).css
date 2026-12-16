@@ -203,3 +203,80 @@ body::after {
     width: 5%;
     height: 5%;
 }
+
+.release-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    background-color: #11161d;
+    border-top: 2px solid #94F285;
+    overflow: hidden;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* Voorkomt dat de vaste balk onderaan over je content valt */
+body {
+    padding-bottom: 52px;
+}
+
+.ticker-badge {
+    background-color: #94F285;
+    color: #0d1117;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 10px 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.ticker-window {
+    overflow: hidden;
+    width: 100%;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 90s linear infinite;
+}
+
+/* Pauzeert automatisch als je met je muis over de balk gaat */
+.release-ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-content {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+.ticker-content span {
+    margin: 0 14px;
+}
+
+.ticker-content .dot {
+    color: #94F285;
+    font-size: 16px;
+    margin: 0 6px;
+}
+
+@keyframes ticker-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
